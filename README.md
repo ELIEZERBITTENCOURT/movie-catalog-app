@@ -57,7 +57,13 @@ Sistema completo de gerenciamento de filmes com integração à API do TMDb, sis
 Email: admin@movie.com
 Senha: admin123
 ```
-
+### Tela de Registro
+```
+Nome Completo: Seu nome completo
+Email: seuemail@email.com
+Senha: SuaSenha
+Confirma senha: SuaSenha
+```
 ### Dashboard Principal
 - Visualização em grid responsivo
 - Cards com informações dos filmes
@@ -124,6 +130,8 @@ src/
 │   │
 │   ├── auth/
 │   │   └── LoginForm.jsx            # Formulário de login
+│   │   └── RegisterForm.jsx         # Formulário de cadastro de usuário
+|   |
 │   │
 │   ├── movies/
 │   │   ├── MovieCard.jsx            # Card de filme
