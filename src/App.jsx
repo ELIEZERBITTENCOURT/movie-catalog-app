@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Navbar } from './components/layout/Navbar';
 import { MobileMenu } from './components/layout/MobileMenu';
 import { LoginForm } from './components/auth/LoginForm';
+import { RegisterForm } from './components/auth/RegisterForm';
 import { Movies } from './pages/Movies';
 import { AddMovie } from './pages/AddMovie';
 import { Users } from './pages/Users';
@@ -13,9 +14,15 @@ const AppContent = () => {
   const { currentUser } = useAuth();
   const [currentView, setCurrentView] = useState('movies');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [authView, setAuthView] = useState('login');
 
   const handleLoginSuccess = () => {
     setCurrentView('movies');
+    setAuthView('login');
+  };
+
+  const handleRegisterSuccess = () => {
+    setAuthView('login');
   };
 
   const handleToggleMenu = () => {
@@ -28,7 +35,20 @@ const AppContent = () => {
   };
 
   if (!currentUser) {
-    return <LoginForm onLoginSuccess={handleLoginSuccess} />;
+    if (authView === 'register') {
+      return (
+        <RegisterForm 
+          onRegisterSuccess={handleRegisterSuccess}
+          onBackToLogin={() => setAuthView('login')}
+        />
+      );
+    }
+    return (
+      <LoginForm 
+        onLoginSuccess={handleLoginSuccess}
+        onRegisterClick={() => setAuthView('register')}
+      />
+    );
   }
 
   return (

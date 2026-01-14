@@ -4,7 +4,7 @@ import { Input } from '../ui/Input';
 import { Button } from '../ui/Button';
 import { useAuth } from '../../contexts/AuthContext';
 
-export const LoginForm = ({ onLoginSuccess }) => {
+export const LoginForm = ({ onLoginSuccess, onRegisterClick }) => {
   const { login } = useAuth();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
@@ -69,7 +69,13 @@ export const LoginForm = ({ onLoginSuccess }) => {
         </div>
 
         <p className="text-center text-sm text-gray-600 mt-4">
-          Usuário demo: admin@movie.com / admin123
+          Não tem uma conta?{' '}
+          <button
+            onClick={onRegisterClick}
+            className="text-purple-600 font-medium hover:underline"
+          >
+            Registre-se
+          </button>
         </p>
       </div>
     </div>
